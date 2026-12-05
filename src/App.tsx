@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Building2, Check,
-  ChevronDown, CircleDot, Code2, Compass, Cpu, Database, Fingerprint,
-  GitBranch, Globe2, Layers3, LockKeyhole, Menu, Network, Orbit,
-  PanelTop, Play, Radio, ScanEye, ShieldCheck, Sparkles, Target, Workflow, X
+  ChevronDown, CircleDot, Code2, Compass, Database, Fingerprint,
+  Layers3, LockKeyhole, Menu, Network, Orbit, Play, Radio, ScanEye,
+  ShieldCheck, Sparkles, Target, Workflow, X
 } from 'lucide-react'
 
 const departments = [
@@ -31,7 +31,6 @@ function App() {
   const [activeDept, setActiveDept] = useState('strategy')
   const [activeStep, setActiveStep] = useState(0)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [showVideo, setShowVideo] = useState(false)
   const selected = departments.find(d => d.id === activeDept) ?? departments[0]
   const SelectedIcon = selected.icon
   const StepIcon = workflow[activeStep].icon
@@ -105,7 +104,7 @@ function App() {
 
       <section className="roadmap-section" id="roadmap"><div className="section-wrap"><div className="section-kicker">06 / THE LONG VIEW</div><h2>Build the foundation.<br/><em>Prove each layer.</em></h2><div className="roadmap"><div className="roadmap-item"><span className="roadmap-no">01</span><div><span className="roadmap-status">CURRENT FOCUS</span><h3>Establish the core</h3><p>Develop the central AI foundation, define its boundaries and validate useful capabilities.</p></div></div><div className="roadmap-item"><span className="roadmap-no">02</span><div><span className="roadmap-status">NEXT HORIZON</span><h3>Connect specialist agents</h3><p>Build focused agents, shared context, tool access and reliable coordination patterns.</p></div></div><div className="roadmap-item"><span className="roadmap-no">03</span><div><span className="roadmap-status">FUTURE DIRECTION</span><h3>Operate real workflows</h3><p>Test bounded business processes with permissions, monitoring, evaluation and human oversight.</p></div></div><div className="roadmap-item"><span className="roadmap-no">04</span><div><span className="roadmap-status">LONG-TERM VISION</span><h3>Evolve the AI enterprise</h3><p>Expand proven capabilities into a coordinated organisation that can take on increasingly complex work responsibly.</p></div></div></div></div></section>
 
-      <section className="connect-section section-wrap" id="connect"><div className="connect-card"><div className="connect-orb"><Orbit size={38}/></div><div className="section-kicker">07 / OPEN TO CONVERSATION</div><h2>Big ideas need<br/><em>serious conversations.</em></h2><p>PROJECT ONE is at an early stage. If you work in AI research, agentic systems, enterprise architecture, or startup incubation, your perspective can help challenge and strengthen the idea.</p><a className="button-primary" href="mailto:hello@projectone.ai?subject=PROJECT%20ONE%20-%20Conversation">Discuss PROJECT ONE <ArrowUpRight size={16}/></a><small>Replace this placeholder email with an official project contact before publishing.</small></div></section>
+      <section className="connect-section section-wrap" id="connect"><div className="connect-card"><div className="connect-orb"><Orbit size={38}/></div><div className="section-kicker">07 / OPEN TO CONVERSATION</div><h2>Big ideas need<br/><em>serious conversations.</em></h2><p>PROJECT ONE is at an early stage. If you work in AI research, agentic systems, enterprise architecture, or startup incubation, your perspective can help challenge and strengthen the idea.</p><div className="contact-placeholder"><span className="live-dot"/> Official project contact channel will be published here.</div></div></section>
     </main>
     <footer className="footer"><a className="brand" href="#top"><span className="brand-mark"><Orbit size={17}/></span><span>PROJECT <b>ONE</b></span></a><span>One human. An entire AI enterprise.</span><span className="mono">A VISION IN PROGRESS · 2026</span></footer>
   </div>
