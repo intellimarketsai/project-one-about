@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BrainCircuit, Building2, Check,
@@ -84,7 +84,7 @@ function App() {
           <div className="human-node"><div className="node-icon human-icon"><Fingerprint size={20}/></div><div><b>Human founder</b><small>Mission · Ownership · Final authority</small></div><span className="authority-tag">HUMAN AUTHORITY</span></div>
           <div className="connector vertical"/><div className="brain-node"><div className="brain-symbol"><BrainCircuit size={25}/></div><div><b>Central AI Brain</b><small>Coordination · Context · Shared knowledge</small></div><span className="brain-tag">CORE INTELLIGENCE</span></div>
           <div className="connector vertical short"/><div className="branch-lines"><span/><span/><span/><span/><span/><span/><span/><span/></div>
-          <div className="department-grid">{departments.map((d,i) => { const Icon=d.icon; return <button key={d.id} className={activeDept===d.id?'department-card active':'department-card'} onClick={() => setActiveDept(d.id)} style={{'--dept':d.color} as React.CSSProperties}><span className="dept-index">0{i+1}</span><Icon size={19}/><b>{d.name}</b><small>{d.role}</small><ArrowUpRight className="dept-arrow" size={14}/></button> })}</div>
+          <div className="department-grid">{departments.map((d,i) => { const Icon=d.icon; return <button key={d.id} className={activeDept===d.id?'department-card active':'department-card'} onClick={() => setActiveDept(d.id)} style={{'--dept':d.color} as CSSProperties}><span className="dept-index">0{i+1}</span><Icon size={19}/><b>{d.name}</b><small>{d.role}</small><ArrowUpRight className="dept-arrow" size={14}/></button> })}</div>
           <div className="arch-hint"><CircleDot size={13}/> Select a department to explore its responsibilities</div>
           <AnimatePresence mode="wait"><motion.div key={selected.id} className="department-detail" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-6}} transition={{duration:.2}}><div className="detail-icon" style={{color:selected.color,background:selected.color+'18'}}><SelectedIcon size={22}/></div><div className="detail-main"><div className="detail-overline">SELECTED FUNCTION / {selected.role}</div><h3>{selected.name}</h3><p>{selected.desc}</p><div className="task-list">{selected.tasks.map(t=><span key={t}><Check size={13}/>{t}</span>)}</div></div><div className="detail-output"><span>EXPECTED OUTPUT</span><b>{selected.output}</b></div></motion.div></AnimatePresence>
           <div className="shared-data"><Database size={17}/><div><b>Shared knowledge infrastructure</b><small>Agents access only the context needed for their work, subject to permissions and data controls.</small></div><span className="data-lines">···</span></div>
